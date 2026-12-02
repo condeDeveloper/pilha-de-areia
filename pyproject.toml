@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pilha-de-areia"
+version = "1.0.0"
+description = "A pilha de areia abeliana em grades n x m: as configuracoes recorrentes contadas de quatro jeitos, a identidade impar que e a par com uma cruz no meio, e o grupo do n x n com n geradores"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "condeDeveloper" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.scripts]
+areia = "areia.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["areia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q -m 'not pesado'"
+markers = ["pesado: casos grandes, rodados uma vez no job das tabelas"]
